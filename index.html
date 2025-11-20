@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Química Textil: Control de pH</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Playfair Display"', 'serif'],
+              sans: ['"Inter"', 'sans-serif'],
+            },
+            colors: {
+              nobel: {
+                gold: '#C5A059',
+                dark: '#1a1a1a',
+                cream: '#F9F8F4',
+                blue: '#1E3A8A', 
+              }
+            },
+            screens: {
+              'print': {'raw': 'print'},
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
+      body {
+        background-color: #F9F8F4;
+        color: #1a1a1a;
+      }
+      
+      /* --- PRINT / INFOGRAPHIC STYLES --- */
+      @media print {
+        @page {
+          size: A4;
+          margin: 1cm;
+        }
+        
+        body {
+          background-color: white !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          font-size: 10pt;
+          color: #000 !important;
+        }
+
+        /* Hide interactive UI elements */
+        nav, footer, button, .no-print, .canvas-container {
+          display: none !important;
+        }
+
+        /* Show print-specific elements */
+        .print-only {
+          display: block !important;
+        }
+        
+        /* Layout Adjustments for PDF */
+        section {
+          padding: 10px 0 !important;
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+
+        .page-break-before {
+          page-break-before: always;
+          break-before: page;
+        }
+
+        h1 { font-size: 24pt !important; color: #1E3A8A !important; text-align: center; margin-bottom: 10px; }
+        h2 { font-size: 16pt !important; border-bottom: 2px solid #1E3A8A; padding-bottom: 5px; margin-top: 20px; margin-bottom: 10px; color: #000 !important; break-after: avoid; }
+        h3 { font-size: 12pt !important; color: #333 !important; margin-bottom: 5px; font-weight: bold; }
+        p { font-size: 9pt !important; line-height: 1.4; color: #222 !important; text-align: justify; }
+        
+        /* Graphic fix */
+        .bg-stone-900 {
+          background-color: white !important;
+          color: black !important;
+          border: 1px solid #ccc;
+        }
+        
+        .text-white { color: black !important; }
+        .text-blue-300 { color: #1e40af !important; } /* Dark blue for print */
+        .text-pink-300 { color: #be185d !important; } /* Dark pink for print */
+        .text-stone-300 { color: #444 !important; }
+        
+        /* Diagrams */
+        .border { border-color: #ccc !important; }
+        .shadow-sm, .shadow-lg, .shadow-md { box-shadow: none !important; }
+      }
+
+      .print-only {
+        display: none;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@react-three/fiber": "https://aistudiocdn.com/@react-three/fiber@^9.4.0",
+    "@react-three/drei": "https://aistudiocdn.com/@react-three/drei@^10.7.7",
+    "three": "https://aistudiocdn.com/three@^0.181.1",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.24",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.553.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
